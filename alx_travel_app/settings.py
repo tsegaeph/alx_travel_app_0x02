@@ -1,6 +1,11 @@
 from pathlib import Path
 import os
 import environ
+from dotenv import load_dotenv
+
+load_dotenv()
+
+CHAPA_SECRET_KEY = os.getenv('CHAPA_SECRET_KEY')
 
 # Build paths
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -28,7 +33,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "corsheaders",
     "drf_yasg",
-    "listings",  # our app
+    "listings",
 ]
 
 MIDDLEWARE = [
